@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Email Assistant - Final Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+/* 1. THE SETUP */
+* { box-sizing: border-box; }
+
+body {
+  background-color: #f1f5f9; /* Slate 100 */
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px 0;
+  place-items: center;
+}
+
+.slide-container {
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', sans-serif;
+  height: 720px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 60px;
+  position: relative;
+  width: 1280px;
+}
+
+/* 1.1 BACKGROUND STYLING */
+.slide-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  z-index: 10;
+}
+
+.slide-container::after {
+  content: '';
+  position: absolute;
+  bottom: -150px;
+  right: -50px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.04) 0%, rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.slide-container > * { position: relative; z-index: 1; }
+
+/* 2. CONSISTENT TYPOGRAPHY */
+.slide-container h1, .slide-container h2, .slide-container h3 {
+  color: #1e293b; /* Slate 800 */
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.slide-container h1 { font-size: 72px; font-weight: 800; }
+.slide-container h2 { font-size: 48px; font-weight: 700; margin-bottom: 40px; }
+.slide-container h3 { font-size: 24px; font-weight: 600; margin-bottom: 12px; color: #334155; }
+
+.slide-container p, .slide-container li, .slide-container .subtitle {
+  color: #475569; /* Slate 600 */
+  font-family: 'Inter', sans-serif;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.slide-container .subtitle {
+  font-size: 22px;
+  color: #64748b;
+  margin-top: 15px;
+  font-weight: 400;
+}
+
+.slide-container .content-area {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: center;
+  width: 100%;
+}
+
+/* 3. LAYOUT DEFINITIONS */
+
+/* Title Slide */
+.title-layout {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  align-items: center;
+}
+
+/* Two Column */
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  width: 100%;
+  align-items: center;
+}
+
+.two-column.tiled { align-items: stretch; }
+.two-column.tiled > div {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 40px;
+}
+.two-column.tiled h3 { display: flex; align-items: center; gap: 10px; color: #2563eb; }
+
+/* Bleed Image Layout */
+.slide-container.bleed-image-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+  align-items: start;
+}
+.slide-container.bleed-image-layout > .content-container {
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+.slide-container.bleed-image-layout > .image-container {
+  height: 100%;
+  width: 100%;
+}
+.slide-container.bleed-image-layout img.bleed-image-side {
+  height: 720px;
+  width: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+
+/* Image Wrappers */
+.image-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border: 4px solid #fff;
+  background: #f1f5f9;
+  height: 400px;
+  width: 100%;
+}
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* UI Spotlight Specific Styles */
+.ui-highlight-box {
+    background: #eff6ff;
+    border-left: 4px solid #3b82f6;
+    padding: 16px;
+    margin: 12px 0 24px 0;
+    border-radius: 0 8px 8px 0;
+}
+.ui-highlight-box .label {
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: #60a5fa;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+}
+.ui-highlight-box strong { color: #1e3a8a; }
+
+/* Tiled Content */
+.tiled-content { display: flex; gap: 30px; width: 100%; }
+.tile {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 30px;
+  flex: 1;
+  text-align: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+.tile .icon {
+  font-size: 32px;
+  color: #3b82f6;
+  background: #eff6ff;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px auto;
+}
+
+/* Styled Bullet List */
+.styled-list ul { list-style: none; padding: 0; margin: 0; }
+.styled-list li {
+    padding-left: 36px;
+    position: relative;
+    margin-bottom: 16px;
+}
+.styled-list li::before {
+    content: '\f058'; /* Check Circle */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: #10b981;
+    font-size: 20px;
+    position: absolute;
+    left: 0;
+    top: 3px;
+}
+.styled-list strong { color: #0f172a; font-weight: 600; }
+
+/* Tech Stack Chips */
+.tech-stack-container { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px; }
+.tech-chip {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: 600;
+    color: #334155;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title_Slide -->
+<div class="slide-container" id="slide1">
+    <div class="title-layout">
+        <div style="background: #eff6ff; color: #2563eb; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 24px;">PROJECT MENTORING</div>
+        <h1>AI-Powered Email Assistant</h1>
+        <p class="subtitle">Design & Technical Implementation Update</p>
+        <div class="tech-stack-container" style="justify-content: center; margin-top: 40px;">
+            <div class="tech-chip"><i class="fa-brands fa-react" style="color:#0ea5e9"></i> React UI</div>
+            <div class="tech-chip"><i class="fa-solid fa-brain" style="color:#8b5cf6"></i> Agentic AI</div>
+            <div class="tech-chip"><i class="fa-solid fa-shield-halved" style="color:#ef4444"></i> Secure Detection</div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 2: Two Column (The Solution with New Features) -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">The Solution</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <p>An intelligent assistant embedded directly into the daily workflow. It doesn't just draft text; it understands the <em>state</em> of every deal and the <em>security</em> of every interaction.</p>
+                <div class="styled-list">
+                    <ul>
+                        <li><strong>Instant Context:</strong> Summarizes long threads instantly.</li>
+                        <li><strong>Sensitive Content Detection:</strong> Automatically flags PII or proprietary data to prevent leaks.</li>
+                        <li><strong>Role-Based Filtering:</strong> Tailored inbox views for Sales vs. Operations personas.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="image-wrapper">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/18252900660220981560" alt="Concept illustration of AI assisting with email">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3: Bleed_Image_Right (UI Spotlight: Filtering) -->
+<div class="slide-container bleed-image-layout" id="slide4">
+    <div class="content-container">
+        <h2 class="slide-title">Role-Based Filtering</h2>
+        <div class="bleed-text-side">
+            <p>A smart inbox that adapts to the user's organizational role.</p>
+            
+            <div class="ui-highlight-box">
+                <span class="label">Sales View</span>
+                <strong>Priority Deals & Quotes:</strong> Focuses on revenue-generating opportunities and leads.
+            </div>
+
+            <div class="ui-highlight-box">
+                <span class="label">Operations View</span>
+                <strong>Escalations & Tickets:</strong> Prioritizes resolution times and operational SLAs.
+            </div>
+        </div>
+    </div>
+    <div class="image-container">
+        <img class="bleed-image-side" src="http://googleusercontent.com/image_collection/image_retrieval/4400657380729137058" alt="Dashboard UI showing filtered layout">
+    </div>
+</div>
+
+<!-- Slide 4: Image_Right_Text_Left (UI Spotlight: Security) -->
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">Sensitive Data Guardrails</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>Automated Privacy Protection</h3>
+                <p>The system actively monitors both incoming and outgoing text for sensitive information.</p>
+
+                <div class="ui-highlight-box" style="border-left-color: #ef4444; background: #fef2f2;">
+                    <span class="label" style="color: #dc2626;">Security Alert</span>
+                    <strong>"Sensitive Data Detected"</strong><br>
+                    Draft contains PII (Tax IDs/Passwords). Warning rep before send.
+                </div>
+
+                <div class="ui-highlight-box" style="border-left-color: #3b82f6; background: #eff6ff;">
+                    <span class="label" style="color: #2563eb;">Action Taken</span>
+                    <strong>Auto-Redaction:</strong> Confirmed data masked in AI processing logs for compliance.
+                </div>
+            </div>
+            <div class="image-wrapper">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/16005232435665049447" alt="Security interface showing flagged content">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: Tiled_Text_With_Icons (Updated Multi-Agent) -->
+<div class="slide-container" id="slide8">
+    <h2 class="slide-title">Enhanced Agentic Workflow</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Inspector Agent</h3>
+                <p>Scans for PII and sensitive info before any LLM processing.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-users-gear"></i></div>
+                <h3>Router Agent</h3>
+                <p>Filters and routes inbox items based on user role/permissions.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-pen-nib"></i></div>
+                <h3>Drafter Agent</h3>
+                <p>Generates secure, role-specific professional responses.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Q&A -->
+<div class="slide-container" id="slide10">
+    <div class="title-layout">
+        <h2 style="font-size: 80px; margin-bottom: 20px;">Q&A</h2>
+        <p style="font-size: 24px;">Thank You for the Feedback</p>
+    </div>
+</div>
+
+</body>
+</html>
