@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+lancedb
+langgraph
+openai
+beautifulsoup4
+imaplib2
+python-dotenv
+pydantic
+requests
+tantivy
+pandas
+pyarrow

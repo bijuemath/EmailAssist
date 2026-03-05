@@ -1,13 +1,18 @@
+import { useState } from 'react';
 import type { Email } from '../types';
 import { IntentBadge } from './IntentBadge';
 import { TimelineView } from './TimelineView';
-import { Clock, AlertCircle } from 'lucide-react';
+import { Clock, AlertCircle, Eye, EyeOff } from 'lucide-react';
 
 interface EmailDetailProps {
     email: Email;
 }
 
 export function EmailDetail({ email }: EmailDetailProps) {
+    const [showFull, setShowFull] = useState(false);
+
+    const displayBody = showFull ? email.body : (email.cleanBody || email.body);
+
     return (
         <div className="flex-1 flex flex-col h-full overflow-hidden bg-white min-w-[400px]">
             {/* Header */}
@@ -16,7 +21,21 @@ export function EmailDetail({ email }: EmailDetailProps) {
                     <h1 className="text-2xl font-bold text-gray-900 leading-tight">
                         {email.subject}
                     </h1>
-                    <IntentBadge intent={email.intent} />
+                    <div className="flex items-center space-x-2">
+                        {email.cleanBody && email.cleanBody !== email.body && (
+                            <button
+                                onClick={() => setShowFull(!showFull)}
+                                className="flex items-center space-x-1 px-2 py-1 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-100 rounded hover:bg-blue-100 transition-colors"
+                            >
+                                {showFull ? (
+                                    <><EyeOff className="w-3.5 h-3.5" /> <span>Show Clean</span></>
+                                ) : (
+                                    <><Eye className="w-3.5 h-3.5" /> <span>Show Full</span></>
+                                )}
+                            </button>
+                        )}
+                        <IntentBadge intent={email.intent} />
+                    </div>
                 </div>
 
                 <div className="flex items-center justify-between">
@@ -52,9 +71,25 @@ export function EmailDetail({ email }: EmailDetailProps) {
 
             {/* Body */}
             <div className="flex-1 overflow-y-auto">
-                <div className="p-8 prose max-w-none text-gray-800 whitespace-pre-line">
-                    {email.body}
-                </div>
+                {email.allThreadEmails && email.allThreadEmails.length > 0 ? (
+                    <div className="space-y-4 p-4">
+                        {email.allThreadEmails.map((msg, idx) => (
+                            <div key={msg.id} className={`p-6 border rounded-xl ${idx === 0 ? 'bg-white shadow-sm border-blue-100' : 'bg-gray-50 border-gray-100'}`}>
+                                <div className="flex justify-between items-center mb-4 text-xs text-gray-500">
+                                    <span className="font-semibold">{msg.sender}</span>
+                                    <span>{msg.timestamp}</span>
+                                </div>
+                                <div className="prose max-w-none text-gray-800 whitespace-pre-wrap break-words leading-relaxed text-sm">
+                                    {showFull ? msg.body : (msg.cleanBody || msg.body)}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <div className="p-8 prose max-w-none text-gray-800 whitespace-pre-wrap break-words leading-relaxed">
+                        {displayBody}
+                    </div>
+                )}
 
                 <TimelineView email={email} />
             </div>

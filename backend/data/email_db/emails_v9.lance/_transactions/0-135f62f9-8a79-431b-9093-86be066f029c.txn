@@ -1,0 +1,4 @@
+$135f62f9-8a79-431b-9093-86be066f029c²’id ÿÿÿÿÿÿÿÿÿ*string8 subject ÿÿÿÿÿÿÿÿÿ*string8sender ÿÿÿÿÿÿÿÿÿ*string8$senderEmail ÿÿÿÿÿÿÿÿÿ*string8"	recipient ÿÿÿÿÿÿÿÿÿ*string8body ÿÿÿÿÿÿÿÿÿ*string8"	timestamp ÿÿÿÿÿÿÿÿÿ*string8 preview ÿÿÿÿÿÿÿÿÿ*string8intent ÿÿÿÿÿÿÿÿÿ*string8"	sentiment	 ÿÿÿÿÿÿÿÿÿ*double8is_deal
+ ÿÿÿÿÿÿÿÿÿ*bool8read ÿÿÿÿÿÿÿÿÿ*bool85vector ÿÿÿÿÿÿÿÿÿ*fixed_size_list:float:153608"!
+lance.auto_cleanup.interval20"'
+lance.auto_cleanup.older_than14days

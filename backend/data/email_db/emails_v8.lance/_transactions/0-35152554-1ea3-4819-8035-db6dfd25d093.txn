@@ -1,0 +1,4 @@
+$35152554-1ea3-4819-8035-db6dfd25d093²ìid ÿÿÿÿÿÿÿÿÿ*string8 subject ÿÿÿÿÿÿÿÿÿ*string8sender ÿÿÿÿÿÿÿÿÿ*string8"	recipient ÿÿÿÿÿÿÿÿÿ*string8body ÿÿÿÿÿÿÿÿÿ*string8"	timestamp ÿÿÿÿÿÿÿÿÿ*string8 preview ÿÿÿÿÿÿÿÿÿ*string8intent ÿÿÿÿÿÿÿÿÿ*string8"	sentiment ÿÿÿÿÿÿÿÿÿ*double8is_deal	 ÿÿÿÿÿÿÿÿÿ*bool8read
+ ÿÿÿÿÿÿÿÿÿ*bool85vector ÿÿÿÿÿÿÿÿÿ*fixed_size_list:float:153608"'
+lance.auto_cleanup.older_than14days"!
+lance.auto_cleanup.interval20
