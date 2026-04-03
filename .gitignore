@@ -22,9 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+<<<<<<< HEAD
 
 # Python virtual environment
 backend/venv/
 
 # Node dependencies
 node_modules/
+=======
+>>>>>>> f8e506144a74f1b4841eb12d00c286652cb77f89
