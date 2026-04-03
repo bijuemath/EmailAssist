@@ -1,0 +1,3 @@
+$4881c05d-b045-4ef9-8113-d39a209169ba²¨id ÿÿÿÿÿÿÿÿÿ*string8 subject ÿÿÿÿÿÿÿÿÿ*string8sender ÿÿÿÿÿÿÿÿÿ*string8"	recipient ÿÿÿÿÿÿÿÿÿ*string8body ÿÿÿÿÿÿÿÿÿ*string8"	timestamp ÿÿÿÿÿÿÿÿÿ*string8 preview ÿÿÿÿÿÿÿÿÿ*string8intent ÿÿÿÿÿÿÿÿÿ*string8read ÿÿÿÿÿÿÿÿÿ*bool85vector	 ÿÿÿÿÿÿÿÿÿ*fixed_size_list:float:153608"!
+lance.auto_cleanup.interval20"'
+lance.auto_cleanup.older_than14days
